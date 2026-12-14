@@ -1,0 +1,40 @@
+import pgzrun
+import random
+WIDTH = 400
+HEIGHT = 400
+TITLE = 'The bee and the flower'
+bee = Actor('bee')
+flower = Actor('flower')
+counter = 0
+bee.pos = (200,200)
+flower.pos = (300,300)
+
+def draw():
+    screen.blit('bg',(0,0))
+    screen.draw.text('score: '+str(counter),(20,0))
+    bee.draw()
+    flower.draw()
+
+def update():
+    global counter
+    if flower.colliderect(bee):
+        flower.pos = random.randint(0,380),random.randint(0,400)
+        counter += 1 
+
+def on_key_down(key):
+    if key == keys.W:
+        bee.y -= 20
+    if key == keys.S:
+        bee.y += 20
+    if key == keys.D:
+        bee.x += 20
+    if key == keys.A:
+        bee.x -= 20
+
+
+
+
+
+
+
+pgzrun.go()
